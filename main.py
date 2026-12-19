@@ -373,7 +373,7 @@ def web_search(query: str) -> Tuple[bool, str]:
 def set_alarm(time_str: str) -> Tuple[bool, str]:
     ok = _am("start", "-a", "android.intent.action.SET_ALARM",
              "--ez", "android.intent.extra.alarm.SKIP_UI", "false",
-             "--es", "android.intent.extra.alarm.MESSAGE", "Buddy Alarm")
+             "--es", "android.intent.extra.alarm.MESSAGE", "Niva Alarm")
     return ok, f"Setting alarm for {time_str}"
 
 def set_timer(seconds: int) -> Tuple[bool, str]:
@@ -650,7 +650,7 @@ class BuddyUI(FloatLayout):
         
         # top bar
         bar = BoxLayout(size_hint_y=None, height=dp(24))
-        bar.add_widget(Label(text="Buddy Assistant", font_size=dp(10),
+        bar.add_widget(Label(text="Niva Assistant", font_size=dp(10),
                              color=SEC, halign="left"))
         bar.add_widget(Label(text="v3.0", font_size=dp(10),
                              color=DIM, halign="right"))
@@ -658,7 +658,7 @@ class BuddyUI(FloatLayout):
         
         # title
         hdr = BoxLayout(size_hint_y=None, height=dp(42), spacing=dp(4))
-        hdr.add_widget(Label(text="[b]Buddy[/b]", markup=True,
+        hdr.add_widget(Label(text="[b]Niva[/b]", markup=True,
                              font_size=dp(26), color=PRI,
                              size_hint_x=None, width=dp(90), halign="left"))
         hdr.add_widget(Label(text="Assistant", font_size=dp(26),
@@ -702,7 +702,7 @@ class BuddyUI(FloatLayout):
         tc.add_widget(Widget(size_hint_y=None, height=dp(4)))
         tc.add_widget(self._row_toggle(self._tog_inactive,
                                        "Inactive  [Sleep]",
-                                       "Buddy sleeps"))
+                                       "Niva sleeps"))
         root.add_widget(tc)
         
         # wave + hint
@@ -747,7 +747,7 @@ class BuddyUI(FloatLayout):
         # help
         root.add_widget(self._build_help())
         
-        root.add_widget(Label(text="Buddy v3.0", font_size=dp(9),
+        root.add_widget(Label(text="Niva v3.0", font_size=dp(9),
                               color=DIM, size_hint_y=None, height=dp(28)))
         
         sv.add_widget(root)
@@ -1004,12 +1004,12 @@ class BuddyUI(FloatLayout):
             self._start_listening_loop()
         else:
             self._write_log("Tap the text input or use quick test buttons")
-            speak_tts("Buddy is active. Type your commands or use the buttons.", 
+            speak_tts("Niva is active. Type your commands or use the buttons.", 
                      self._settings["tts_enabled"])
             return
         
         self._write_log("Listener started")
-        speak_tts("Buddy is active", self._settings["tts_enabled"])
+        speak_tts("Niva is active", self._settings["tts_enabled"])
     
     def _deactivate(self):
         self._active = False
@@ -1019,7 +1019,7 @@ class BuddyUI(FloatLayout):
         self._hint.text = "Toggle Active to begin"
         self._wave.stop()
         self._write_log("Listener stopped")
-        speak_tts("Buddy is sleeping", self._settings["tts_enabled"])
+        speak_tts("Niva is sleeping", self._settings["tts_enabled"])
     
     def _set_status(self, text, color):
         self._dot.color = color
@@ -1069,7 +1069,7 @@ class BuddyUI(FloatLayout):
                 self._conv_deadline = now + CONV_TIMEOUT
                 self._set_status("Awake! Listening for command...", AMBER)
                 self._hint.text = "Say your command..."
-                self._show_toast("Yes Buddy! Listening", color=AMBER)
+                self._show_toast("Niva is listening", color=AMBER)
                 self._write_log("Wake word detected")
                 speak_tts("Yes, I'm listening", self._settings["tts_enabled"])
                 return
@@ -1128,7 +1128,7 @@ class BuddyUI(FloatLayout):
             self._deactivate()
             self._tog_active.set_state(False, silent=True)
             self._tog_inactive.set_state(True, silent=True)
-            _done(True, "Goodbye! Buddy sleeping", "Goodbye")
+            _done(True, "Goodbye! Niva sleeping", "Goodbye")
             return
         
         if action == "help":
@@ -1237,7 +1237,7 @@ class BuddyUI(FloatLayout):
 class BuddyAssistantApp(App):
     
     def build(self):
-        self.title = "Buddy Assistant"
+        self.title = "Niva Assistant"
         
         # Set window colour
         Window.clearcolor = (0.04, 0.04, 0.06, 1)
