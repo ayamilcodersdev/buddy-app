@@ -1,4 +1,4 @@
-# Buddy App Prototype
+# Niva App Prototype
 
 ![Stack](https://img.shields.io/badge/Stack-Python%20%2F%20Kivy-0552df?style=flat-square) ![Project type](https://img.shields.io/badge/Project%20type-Android%20prototype-0f3cb0?style=flat-square)
 
@@ -6,7 +6,7 @@
 
 ---
 
-An experimental Python/Kivy interface with platform-specific code for Android speech recognition. This source prototype is separate from the live Buddy services.
+An experimental Python/Kivy interface with platform-specific code for Android speech recognition. Niva is the new display name for this prototype. It is separate from the live Buddy services. The Android application ID, local settings directory, and existing “Hello Buddy” wake phrase are unchanged.
 
 ## Files
 
@@ -32,6 +32,8 @@ Desktop and Android capabilities differ. Android speech features depend on the d
 | `.github/` | Repository automation configuration |
 
 ## Scope and limitations
+
+This repository uses Android speech recognition and text-to-speech APIs. It does not document or implement a feature called “safe interoperability.”
 
 > [!NOTE]
 > No packaged app or speech compatibility was verified in this documentation update.
