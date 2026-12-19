@@ -1,7 +1,7 @@
 [app]
 
 # (str) Title of your application
-title = Buddy Assistant
+title = Niva Assistant
 
 # (str) Package name
 package.name = buddyassistant
